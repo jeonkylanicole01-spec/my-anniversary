@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary! 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        :root {
+            --pastel-pink: #ffc0d9;
+            --light-pink: #ffdbf2;
+            --dusty-rose: #d4949e;
+            --blush: #ffd4e5;
+            --soft-white: #fff7fb;
+            --text-color: #5a5a5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--soft-white) 0%, #fff0f7 100%);
+            color: var(--text-color);
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: float-up 8s ease-in infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--blush) 100%);
+            color: white;
+            padding: 4rem 1rem 3rem;
+            border-bottom-left-radius: 50% 30px;
+            border-bottom-right-radius: 50% 30px;
+            box-shadow: 0 8px 25px rgba(255, 192, 217, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin: 0;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.15);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Countdown Style */
+        .countdown-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 192, 217, 0.25);
+            margin: -2.5rem auto 3rem auto;
+            width: 90%;
+            max-width: 700px;
+            border: 2px solid var(--light-pink);
+        }
+
+        .countdown-title {
+            font-size: 1.5rem;
+            color: var(--dusty-rose);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: linear-gradient(135deg, var(--light-pink), var(--blush));
+            padding: 1.2rem 0.8rem;
+            border-radius: 15px;
+            width: 80px;
+            border: 2px solid var(--pastel-pink);
+            transition: transform 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .time-num {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dusty-rose);
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--dusty-rose);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Message / Letter Section */
+        .our-story {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+            line-height: 1.9;
+            border: 2px solid var(--light-pink);
+        }
+
+        .our-story h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--dusty-rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .our-story p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* Memory Gallery */
+        .gallery-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--dusty-rose);
+            margin: 3rem 0 2rem 0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(255, 192, 217, 0.2);
+            transition: all 0.3s ease;
+            border: 2px solid var(--light-pink);
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) rotate(-2deg);
+            box-shadow: 0 18px 40px rgba(255, 192, 217, 0.35);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .photo-caption {
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dusty-rose);
+        }
+
+        /* Love Notes Section */
+        .love-notes {
+            background: linear-gradient(135deg, var(--light-pink), var(--blush));
+            padding: 3rem;
+            border-radius: 25px;
+            margin: 3rem 0;
+            border: 2px solid var(--pastel-pink);
+            box-shadow: 0 15px 40px rgba(255, 192, 217, 0.2);
+        }
+
+        .love-notes h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--dusty-rose);
+            margin-bottom: 2rem;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .note {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .note:nth-child(2) {
+            transform: rotate(1deg);
+        }
+
+        .note:nth-child(3) {
+            transform: rotate(-1.5deg);
+        }
+
+        .note:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 192, 217, 0.3);
+        }
+
+        .note-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-text {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Confetti Button */
+        .confetti-btn {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--blush));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 192, 217, 0.3);
+            margin: 2rem 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .confetti-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 192, 217, 0.4);
+        }
+
+        .confetti-btn:active {
+            transform: translateY(-1px);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--blush));
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top-left-radius: 50% 30px;
+            border-top-right-radius: 50% 30px;
+            box-shadow: 0 -8px 25px rgba(255, 192, 217, 0.2);
+        }
+
+        .heart {
+            color: #ff69b4;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            20% { transform: scale(1.15); }
+            40% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .our-story h2,
+            .gallery-section h2,
+            .love-notes h2 {
+                font-size: 2rem;
+            }
+
+            .timer {
+                gap: 0.5rem;
+            }
+
+            .time-box {
+                width: 70px;
+                padding: 1rem 0.6rem;
+            }
+
+            .time-num {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-background" id="heartsContainer"></div>
+
+    <header>
+        <h1>Happy Anniversary! 💕</h1>
+        <div class="subtitle">To the love of my life <span class="heart">❤️</span></div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Countdown Section -->
+        <div class="countdown-container">
+            <div class="countdown-title">💕 How long we've loved each other 💕</div>
+            <div id="timer" class="timer">
+                <div class="time-box">
+                    <div id="days" class="time-num">00</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-box">
+                    <div id="hours" class="time-num">00</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-box">
+                    <div id="minutes" class="time-num">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-box">
+                    <div id="seconds" class="time-num">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Letter Section -->
+        <section class="our-story">
+            <h2>Our Love Story</h2>
+            <p>
+                Every single day spent with you is a blessing. From our very first conversation to all the inside jokes, 
+                late-night laughs, and little moments we share, you have made my world infinitely brighter. 
+            </p>
+            <p>
+                Thank you for being my best friend, my biggest supporter, and my favorite person. 
+                Here's to everything we've built together, and to all the beautiful memories still to come!
+            </p>
+            <button class="confetti-btn" onclick="celebrateWithConfetti()">🎉 Celebrate Our Love! 🎉</button>
+        </section>
+
+        <!-- Love Notes Section -->
+        <section class="love-notes">
+            <h2>Little Reminders</h2>
+            <div class="notes-grid">
+                <div class="note">
+                    <div class="note-emoji">😊</div>
+                    <div class="note-text">Your smile lights up my entire world</div>
+                </div>
+                <div class="note">
+                    <div class="note-emoji">🌟</div>
+                    <div class="note-text">You make every day an adventure</div>
+                </div>
+                <div class="note">
+                    <div class="note-emoji">💖</div>
+                    <div class="note-text">Forever isn't long enough with you</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="gallery-section">
+            <h2>Our Favorite Moments</h2>
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" alt="Memory 1">
+                    <div class="photo-caption">Where it all started ✨</div>
+                </div>
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" alt="Memory 2">
+                    <div class="photo-caption">Our favorite date night 🍕</div>
+                </div>
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500" alt="Memory 3">
+                    <div class="photo-caption">Laughing through life 💖</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        Made with <span class="heart">❤️</span> just for you. Always and forever.
+    </footer>
+
+    <script>
+        // ===== COUNTDOWN TIMER =====
+        // Set your relationship start date here (Year, Month - 1, Day)
+        // Note: Months start from 0 (January is 0, February is 1, etc.)
+        const startDate = new Date(2024, 9, 15, 0, 0, 0); // October 15, 2024
+
+        function updateTimer() {
+            const now = new Date();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // ===== FLOATING HEARTS BACKGROUND =====
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['❤️', '💕', '💖', '💗'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (8 + Math.random() * 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        // ===== CONFETTI CELEBRATION =====
+        function celebrateWithConfetti() {
+            const colors = ['#ffc0d9', '#ffdbf2', '#ffd4e5', '#ff69b4', '#ffb7c5'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                confetti.style.opacity = '0.8';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                const duration = Math.random() * 2 + 2;
+                const xMove = (Math.random() - 0.5) * 200;
+                
+                confetti.animate([
+                    { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 0.8 },
+                    { transform: `translateY(100vh) translateX(${xMove}px) rotate(360deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                setTimeout(() => confetti.remove(), duration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
